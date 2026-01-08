@@ -1,0 +1,525 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Life Admin Starter Pack - Universal life organization system">
+    <title>Life Admin Starter Pack</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+
+<body>
+    <!-- Navigation -->
+    <nav class="main-nav no-print">
+        <div class="nav-container">
+            <h1 class="logo">Life Admin Starter Pack</h1>
+            <button class="menu-toggle" id="menuToggle" aria-label="Toggle menu">
+                <span></span>
+                <span></span>
+                <span></span>
+            </button>
+            <ul class="nav-menu" id="navMenu">
+                <li><a href="#dashboard" class="nav-link active" data-module="dashboard">Dashboard</a></li>
+                <li><a href="#budget" class="nav-link" data-module="budget">Budget Tracker</a></li>
+                <li><a href="#weekly" class="nav-link" data-module="weekly">Weekly Planner</a></li>
+                <li><a href="#habits" class="nav-link" data-module="habits">Habit Tracker</a></li>
+                <li><a href="#cleaning" class="nav-link" data-module="cleaning">Cleaning Checklist</a></li>
+                <li><a href="#grocery" class="nav-link" data-module="grocery">Grocery List</a></li>
+                <li><a href="#bills" class="nav-link" data-module="bills">Bill Tracker</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- Main Content Area -->
+    <main class="main-content">
+        <div class="container">
+            <!-- Dashboard (Landing Page) -->
+            <section id="dashboard" class="module-section active">
+                <div class="dashboard-header">
+                    <h2>Welcome to Your Life Admin Starter Pack</h2>
+                    <p class="subtitle">Simple, universal tools to organize your life</p>
+                </div>
+
+                <div class="module-grid">
+                    <div class="module-card" data-nav="budget">
+                        <div class="module-icon">💰</div>
+                        <h3>Budget Tracker</h3>
+                        <p>Track income and expenses with automatic calculations</p>
+                        <button class="btn-primary">Open Module</button>
+                    </div>
+
+                    <div class="module-card" data-nav="weekly">
+                        <div class="module-icon">📅</div>
+                        <h3>Weekly Planner</h3>
+                        <p>Time-block your week and set priorities</p>
+                        <button class="btn-primary">Open Module</button>
+                    </div>
+
+                    <div class="module-card" data-nav="habits">
+                        <div class="module-icon">✓</div>
+                        <h3>Habit Tracker</h3>
+                        <p>Build consistency with weekly habit tracking</p>
+                        <button class="btn-primary">Open Module</button>
+                    </div>
+
+                    <div class="module-card" data-nav="cleaning">
+                        <div class="module-icon">🧹</div>
+                        <h3>Cleaning Checklist</h3>
+                        <p>Maintain your space with organized tasks</p>
+                        <button class="btn-primary">Open Module</button>
+                    </div>
+
+                    <div class="module-card" data-nav="grocery">
+                        <div class="module-icon">🛒</div>
+                        <h3>Grocery List</h3>
+                        <p>Organized shopping by category</p>
+                        <button class="btn-primary">Open Module</button>
+                    </div>
+
+                    <div class="module-card" data-nav="bills">
+                        <div class="module-icon">📋</div>
+                        <h3>Bill Tracker</h3>
+                        <p>Never miss a payment with annual tracking</p>
+                        <button class="btn-primary">Open Module</button>
+                    </div>
+                </div>
+
+                <div class="dashboard-actions no-print">
+                    <button class="btn-secondary" id="exportAllData">Export All Data</button>
+                    <button class="btn-secondary" id="importData">Import Data</button>
+                    <button class="btn-secondary" id="clearAllData">Clear All Data</button>
+                </div>
+            </section>
+
+            <!-- Module Container (all modules) -->
+            <div id="moduleContainer">
+                <!-- MODULE 1: Budget Tracker -->
+                <section id="budget" class="module-section">
+                    <div class="module-header">
+                        <h2>💰 Monthly Budget & Expense Tracker</h2>
+                        <div class="module-actions">
+                            <select id="budgetMonth" class="month-selector">
+                                <!-- Populated by JS -->
+                            </select>
+                            <button class="btn-secondary" onclick="Utils.printModule()">Print</button>
+                            <button class="btn-secondary" onclick="BudgetTracker.exportCSV()">Export CSV</button>
+                            <button class="btn-danger btn-sm" onclick="Utils.clearModule('budget')">Clear Data</button>
+                        </div>
+                    </div>
+
+                    <!-- Income Section -->
+                    <div class="income-section mb-2">
+                        <h3>Income</h3>
+                        <table class="data-table">
+                            <thead>
+                                <tr>
+                                    <th style="width: 150px;">Date</th>
+                                    <th>Source</th>
+                                    <th style="width: 150px;">Amount</th>
+                                    <th class="no-print" style="width: 80px;">Action</th>
+                                </tr>
+                            </thead>
+                            <tbody id="incomeTableBody">
+                                <!-- Populated by JS -->
+                            </tbody>
+                        </table>
+                        <button class="btn-sm no-print" onclick="BudgetTracker.addIncomeRow()">+ Add Income</button>
+                    </div>
+
+                    <!-- Expenses Section -->
+                    <div class="expenses-section mb-2">
+                        <h3>Expenses</h3>
+                        <table class="data-table">
+                            <thead>
+                                <tr>
+                                    <th>Category</th>
+                                    <th style="width: 150px;">Budgeted</th>
+                                    <th style="width: 150px;">Actual</th>
+                                    <th style="width: 150px;">Difference</th>
+                                </tr>
+                            </thead>
+                            <tbody id="expensesTableBody">
+                                <tr>
+                                    <td><strong>Housing</strong></td>
+                                    <td><input type="number" class="expense-input" data-category="housing"
+                                            data-field="budgeted" placeholder="0.00" step="0.01"></td>
+                                    <td><input type="number" class="expense-input" data-category="housing"
+                                            data-field="actual" placeholder="0.00" step="0.01"></td>
+                                    <td class="difference-cell" data-category="housing">$0.00</td>
+                                </tr>
+                                <tr>
+                                    <td><strong>Utilities</strong></td>
+                                    <td><input type="number" class="expense-input" data-category="utilities"
+                                            data-field="budgeted" placeholder="0.00" step="0.01"></td>
+                                    <td><input type="number" class="expense-input" data-category="utilities"
+                                            data-field="actual" placeholder="0.00" step="0.01"></td>
+                                    <td class="difference-cell" data-category="utilities">$0.00</td>
+                                </tr>
+                                <tr>
+                                    <td><strong>Food</strong></td>
+                                    <td><input type="number" class="expense-input" data-category="food"
+                                            data-field="budgeted" placeholder="0.00" step="0.01"></td>
+                                    <td><input type="number" class="expense-input" data-category="food"
+                                            data-field="actual" placeholder="0.00" step="0.01"></td>
+                                    <td class="difference-cell" data-category="food">$0.00</td>
+                                </tr>
+                                <tr>
+                                    <td><strong>Transportation</strong></td>
+                                    <td><input type="number" class="expense-input" data-category="transportation"
+                                            data-field="budgeted" placeholder="0.00" step="0.01"></td>
+                                    <td><input type="number" class="expense-input" data-category="transportation"
+                                            data-field="actual" placeholder="0.00" step="0.01"></td>
+                                    <td class="difference-cell" data-category="transportation">$0.00</td>
+                                </tr>
+                                <tr>
+                                    <td><strong>Healthcare</strong></td>
+                                    <td><input type="number" class="expense-input" data-category="healthcare"
+                                            data-field="budgeted" placeholder="0.00" step="0.01"></td>
+                                    <td><input type="number" class="expense-input" data-category="healthcare"
+                                            data-field="actual" placeholder="0.00" step="0.01"></td>
+                                    <td class="difference-cell" data-category="healthcare">$0.00</td>
+                                </tr>
+                                <tr>
+                                    <td><strong>Personal</strong></td>
+                                    <td><input type="number" class="expense-input" data-category="personal"
+                                            data-field="budgeted" placeholder="0.00" step="0.01"></td>
+                                    <td><input type="number" class="expense-input" data-category="personal"
+                                            data-field="actual" placeholder="0.00" step="0.01"></td>
+                                    <td class="difference-cell" data-category="personal">$0.00</td>
+                                </tr>
+                                <tr>
+                                    <td><strong>Other</strong></td>
+                                    <td><input type="number" class="expense-input" data-category="other"
+                                            data-field="budgeted" placeholder="0.00" step="0.01"></td>
+                                    <td><input type="number" class="expense-input" data-category="other"
+                                            data-field="actual" placeholder="0.00" step="0.01"></td>
+                                    <td class="difference-cell" data-category="other">$0.00</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+
+                    <!-- Summary Section -->
+                    <div class="summary-section">
+                        <h3>Summary</h3>
+                        <table class="data-table">
+                            <tr>
+                                <td><strong>Total Income</strong></td>
+                                <td class="text-right" id="totalIncome">$0.00</td>
+                            </tr>
+                            <tr>
+                                <td><strong>Total Budgeted Expenses</strong></td>
+                                <td class="text-right" id="totalBudgeted">$0.00</td>
+                            </tr>
+                            <tr>
+                                <td><strong>Total Actual Expenses</strong></td>
+                                <td class="text-right" id="totalActual">$0.00</td>
+                            </tr>
+                            <tr style="background: var(--color-bg-tertiary);">
+                                <td><strong>Savings (Income - Actual)</strong></td>
+                                <td class="text-right" id="totalSavings" style="font-weight: bold; font-size: 1.1em;">
+                                    $0.00</td>
+                            </tr>
+                        </table>
+                    </div>
+                </section>
+
+                <!-- MODULE 2: Weekly Planner -->
+                <section id="weekly" class="module-section">
+                    <div class="module-header">
+                        <h2>📅 Weekly Planner</h2>
+                        <div class="module-actions">
+                            <div id="weekSelector"></div>
+                            <button class="btn-secondary" onclick="Utils.printModule()">Print</button>
+                            <button class="btn-danger btn-sm" onclick="Utils.clearModule('weekly')">Clear Data</button>
+                        </div>
+                    </div>
+
+                    <div class="mb-2">
+                        <h3>Top 3 Priorities</h3>
+                        <div id="prioritiesList"></div>
+                    </div>
+
+                    <div class="mb-2">
+                        <h3>Week Schedule</h3>
+                        <table class="data-table">
+                            <thead>
+                                <tr>
+                                    <th style="width: 15%;">Day</th>
+                                    <th>Morning</th>
+                                    <th>Afternoon</th>
+                                    <th>Evening</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td><strong>Monday</strong></td>
+                                    <td><textarea id="monday-morning" rows="2"
+                                            style="width:100%; resize:vertical;"></textarea></td>
+                                    <td><textarea id="monday-afternoon" rows="2"
+                                            style="width:100%; resize:vertical;"></textarea></td>
+                                    <td><textarea id="monday-evening" rows="2"
+                                            style="width:100%; resize:vertical;"></textarea></td>
+                                </tr>
+                                <tr>
+                                    <td><strong>Tuesday</strong></td>
+                                    <td><textarea id="tuesday-morning" rows="2"
+                                            style="width:100%; resize:vertical;"></textarea></td>
+                                    <td><textarea id="tuesday-afternoon" rows="2"
+                                            style="width:100%; resize:vertical;"></textarea></td>
+                                    <td><textarea id="tuesday-evening" rows="2"
+                                            style="width:100%; resize:vertical;"></textarea></td>
+                                </tr>
+                                <tr>
+                                    <td><strong>Wednesday</strong></td>
+                                    <td><textarea id="wednesday-morning" rows="2"
+                                            style="width:100%; resize:vertical;"></textarea></td>
+                                    <td><textarea id="wednesday-afternoon" rows="2"
+                                            style="width:100%; resize:vertical;"></textarea></td>
+                                    <td><textarea id="wednesday-evening" rows="2"
+                                            style="width:100%; resize:vertical;"></textarea></td>
+                                </tr>
+                                <tr>
+                                    <td><strong>Thursday</strong></td>
+                                    <td><textarea id="thursday-morning" rows="2"
+                                            style="width:100%; resize:vertical;"></textarea></td>
+                                    <td><textarea id="thursday-afternoon" rows="2"
+                                            style="width:100%; resize:vertical;"></textarea></td>
+                                    <td><textarea id="thursday-evening" rows="2"
+                                            style="width:100%; resize:vertical;"></textarea></td>
+                                </tr>
+                                <tr>
+                                    <td><strong>Friday</strong></td>
+                                    <td><textarea id="friday-morning" rows="2"
+                                            style="width:100%; resize:vertical;"></textarea></td>
+                                    <td><textarea id="friday-afternoon" rows="2"
+                                            style="width:100%; resize:vertical;"></textarea></td>
+                                    <td><textarea id="friday-evening" rows="2"
+                                            style="width:100%; resize:vertical;"></textarea></td>
+                                </tr>
+                                <tr>
+                                    <td><strong>Saturday</strong></td>
+                                    <td><textarea id="saturday-morning" rows="2"
+                                            style="width:100%; resize:vertical;"></textarea></td>
+                                    <td><textarea id="saturday-afternoon" rows="2"
+                                            style="width:100%; resize:vertical;"></textarea></td>
+                                    <td><textarea id="saturday-evening" rows="2"
+                                            style="width:100%; resize:vertical;"></textarea></td>
+                                </tr>
+                                <tr>
+                                    <td><strong>Sunday</strong></td>
+                                    <td><textarea id="sunday-morning" rows="2"
+                                            style="width:100%; resize:vertical;"></textarea></td>
+                                    <td><textarea id="sunday-afternoon" rows="2"
+                                            style="width:100%; resize:vertical;"></textarea></td>
+                                    <td><textarea id="sunday-evening" rows="2"
+                                            style="width:100%; resize:vertical;"></textarea></td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+
+                    <div>
+                        <h3>Notes</h3>
+                        <textarea id="weekNotes" rows="4" style="width: 100%; resize: vertical;"
+                            placeholder="Weekly notes, reminders, or reflections..."></textarea>
+                    </div>
+                </section>
+
+                <!-- MODULE 3: Habit Tracker -->
+                <section id="habits" class="module-section">
+                    <div class="module-header">
+                        <h2>✓ Habit Tracker</h2>
+                        <div class="module-actions">
+                            <div id="habitWeekSelector"></div>
+                            <button class="btn-secondary" onclick="Utils.printModule()">Print</button>
+                            <button class="btn-danger btn-sm" onclick="Utils.clearModule('habits')">Clear Data</button>
+                        </div>
+                    </div>
+
+                    <div class="mb-2">
+                        <table class="data-table">
+                            <thead>
+                                <tr>
+                                    <th style="width: 200px;">Habit</th>
+                                    <th style="width: 50px; text-align: center;">Mon</th>
+                                    <th style="width: 50px; text-align: center;">Tue</th>
+                                    <th style="width: 50px; text-align: center;">Wed</th>
+                                    <th style="width: 50px; text-align: center;">Thu</th>
+                                    <th style="width: 50px; text-align: center;">Fri</th>
+                                    <th style="width: 50px; text-align: center;">Sat</th>
+                                    <th style="width: 50px; text-align: center;">Sun</th>
+                                    <th style="width: 80px; text-align: center;">Progress</th>
+                                    <th class="no-print" style="width: 60px;">Action</th>
+                                </tr>
+                            </thead>
+                            <tbody id="habitTableBody">
+                                <!-- Populated by JS -->
+                            </tbody>
+                        </table>
+                        <button class="btn-sm no-print" onclick="HabitTracker.addHabit()"> Add Habit</button>
+                    </div>
+                </section>
+
+                <!-- MODULE 4: Cleaning Checklist -->
+                <section id="cleaning" class="module-section">
+                    <div class="module-header">
+                        <div style="display: flex; align-items: center; gap: var(--spacing-sm);">
+                            <h2>🧹 Cleaning Checklist</h2>
+                            <div class="research-tooltip">
+                                <span class="info-icon">💡</span>
+                                <div class="tooltip-content">
+                                    <div class="tooltip-header">
+                                        <span class="tooltip-badge">Harvard Research</span>
+                                        <h4>The Power of Chores</h4>
+                                    </div>
+                                    <blockquote class="research-quote">
+                                        "Professional success in life comes from having done chores as a kid... the
+                                        earlier you started, the better."
+                                    </blockquote>
+                                    <p class="research-source">— Harvard Grant Study (75-year research)</p>
+                                    <p class="research-insight">Children who do chores develop a "roll-up-your-sleeves"
+                                        mindset, empathy, and work ethic that leads to career success.</p>
+                                    <div class="tooltip-links">
+                                        <a href="https://www.ted.com/talks/julie_lythcott_haims_how_to_raise_successful_kids_without_over_parenting"
+                                            target="_blank" rel="noopener">🎥 Watch TED Talk</a>
+                                        <a href="https://www.youtube.com/watch?v=CyElHdaqkjo" target="_blank"
+                                            rel="noopener">📺 YouTube</a>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="module-actions">
+                            <button class="btn-secondary" onclick="Utils.printModule()">Print</button>
+                            <button class="btn-danger btn-sm" onclick="Utils.clearModule('cleaning')">Clear
+                                Data</button>
+                        </div>
+                    </div>
+
+                    <div class="mb-2">
+                        <div style="display: flex; justify-content: space-between; align-items: center;">
+                            <h3>Daily Tasks</h3>
+                            <div>
+                                <button class="btn-sm no-print" onclick="CleaningChecklist.addTask('daily')">+ Add
+                                    Task</button>
+                                <button class="btn-sm no-print"
+                                    onclick="CleaningChecklist.clearCompleted('daily')">Clear Completed</button>
+                            </div>
+                        </div>
+                        <div id="dailyTasks" class="task-list"></div>
+                    </div>
+
+                    <div class="mb-2">
+                        <div style="display: flex; justify-content: space-between; align-items: center;">
+                            <h3>Weekly Tasks</h3>
+                            <div>
+                                <button class="btn-sm no-print" onclick="CleaningChecklist.addTask('weekly')">+ Add
+                                    Task</button>
+                                <button class="btn-sm no-print"
+                                    onclick="CleaningChecklist.clearCompleted('weekly')">Clear Completed</button>
+                            </div>
+                        </div>
+                        <div id="weeklyTasks" class="task-list"></div>
+                    </div>
+
+                    <div class="mb-2">
+                        <div style="display: flex; justify-content: space-between; align-items: center;">
+                            <h3>Monthly Tasks</h3>
+                            <div>
+                                <button class="btn-sm no-print" onclick="CleaningChecklist.addTask('monthly')">+ Add
+                                    Task</button>
+                                <button class="btn-sm no-print"
+                                    onclick="CleaningChecklist.clearCompleted('monthly')">Clear Completed</button>
+                            </div>
+                        </div>
+                        <div id="monthlyTasks" class="task-list"></div>
+                    </div>
+
+                    <div>
+                        <h3>Seasonal Tasks</h3>
+                        <div
+                            style="display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: var(--spacing-lg);">
+                            <div>
+                                <h4 style="margin-bottom: var(--spacing-sm);">Spring</h4>
+                                <div id="springTasks" class="task-list"></div>
+                                <button class="btn-sm no-print" onclick="CleaningChecklist.addSeasonalTask('spring')">+
+                                    Add Task</button>
+                            </div>
+                            <div>
+                                <h4 style="margin-bottom: var(--spacing-sm);">Summer</h4>
+                                <div id="summerTasks" class="task-list"></div>
+                                <button class="btn-sm no-print" onclick="CleaningChecklist.addSeasonalTask('summer')">+
+                                    Add Task</button>
+                            </div>
+                            <div>
+                                <h4 style="margin-bottom: var(--spacing-sm);">Autumn</h4>
+                                <div id="autumnTasks" class="task-list"></div>
+                                <button class="btn-sm no-print" onclick="CleaningChecklist.addSeasonalTask('autumn')">+
+                                    Add Task</button>
+                            </div>
+                            <div>
+                                <h4 style="margin-bottom: var(--spacing-sm);">Winter</h4>
+                                <div id="winterTasks" class="task-list"></div>
+                                <button class="btn-sm no-print" onclick="CleaningChecklist.addSeasonalTask('winter')">+
+                                    Add Task</button>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- MODULE 5: Grocery List -->
+                <section id="grocery" class="module-section">
+                    <div class="module-header">
+                        <h2>🛒 Grocery List</h2>
+                        <div class="module-actions">
+                            <button class="btn-secondary" onclick="Utils.printModule()">Print</button>
+                            <button class="btn-secondary" onclick="GroceryList.clearCompleted()">Clear Checked
+                                Items</button>
+                            <button class="btn-danger btn-sm" onclick="GroceryList.clearAll()">Clear All</button>
+                        </div>
+                    </div>
+
+                    <div id="groceryContainer">
+                        <!-- Populated by JS -->
+                    </div>
+                </section>
+
+                <!-- MODULE 6: Bill Tracker -->
+                <section id="bills" class="module-section">
+                    <div class="module-header">
+                        <h2>📋 Bill Payment Tracker</h2>
+                        <div class="module-actions">
+                            <select id="billYear"></select>
+                            <button class="btn-sm no-print" onclick="BillTracker.addBill()">+ Add Bill</button>
+                            <button class="btn-secondary" onclick="Utils.printModule()">Print</button>
+                            <button class="btn-danger btn-sm" onclick="Utils.clearModule('bills')">Clear Data</button>
+                        </div>
+                    </div>
+
+                    <div id="billsContainer">
+                        <!-- Populated by JS -->
+                    </div>
+                </section>
+            </div>
+        </div>
+    </main>
+
+    <!-- Footer -->
+    <footer class="no-print">
+        <div class="container">
+            <p>&copy; 2026 Life Admin Starter Pack. All data stored locally in your browser.</p>
+        </div>
+    </footer>
+
+    <!-- Scripts -->
+    <script src="app.js"></script>
+    <script src="modules/budget-tracker.js"></script>
+    <script src="modules/weekly-planner.js"></script>
+    <script src="modules/habit-tracker.js"></script>
+    <script src="modules/cleaning-checklist.js"></script>
+    <script src="modules/grocery-list.js"></script>
+    <script src="modules/bill-tracker.js"></script>
+</body>
+
+</html>

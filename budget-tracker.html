@@ -1,0 +1,131 @@
+<!-- Monthly Budget & Expense Tracker Module -->
+<section id="budget" class="module-section">
+    <div class="module-header">
+        <h2>💰 Monthly Budget & Expense Tracker</h2>
+        <div class="module-actions">
+            <select id="budgetMonth" class="month-selector">
+                <!-- Populated by JS -->
+            </select>
+            <button class="btn-secondary" onclick="Utils.printModule()">Print</button>
+            <button class="btn-secondary" onclick="BudgetTracker.exportCSV()">Export CSV</button>
+            <button class="btn-danger btn-sm" onclick="Utils.clearModule('budget')">Clear Data</button>
+        </div>
+    </div>
+
+    <!-- Income Section -->
+    <div class="income-section mb-2">
+        <h3>Income</h3>
+        <table class="data-table">
+            <thead>
+                <tr>
+                    <th style="width: 150px;">Date</th>
+                    <th>Source</th>
+                    <th style="width: 150px;">Amount</th>
+                    <th class="no-print" style="width: 80px;">Action</th>
+                </tr>
+            </thead>
+            <tbody id="incomeTableBody">
+                <!-- Populated by JS -->
+            </tbody>
+        </table>
+        <button class="btn-sm no-print" onclick="BudgetTracker.addIncomeRow()">+ Add Income</button>
+    </div>
+
+    <!-- Expenses Section -->
+    <div class="expenses-section mb-2">
+        <h3>Expenses</h3>
+        <table class="data-table">
+            <thead>
+                <tr>
+                    <th>Category</th>
+                    <th style="width: 150px;">Budgeted</th>
+                    <th style="width: 150px;">Actual</th>
+                    <th style="width: 150px;">Difference</th>
+                </tr>
+            </thead>
+            <tbody id="expensesTableBody">
+                <tr>
+                    <td><strong>Housing</strong></td>
+                    <td><input type="number" class="expense-input" data-category="housing" data-field="budgeted"
+                            placeholder="0.00" step="0.01"></td>
+                    <td><input type="number" class="expense-input" data-category="housing" data-field="actual"
+                            placeholder="0.00" step="0.01"></td>
+                    <td class="difference-cell" data-category="housing">$0.00</td>
+                </tr>
+                <tr>
+                    <td><strong>Utilities</strong></td>
+                    <td><input type="number" class="expense-input" data-category="utilities" data-field="budgeted"
+                            placeholder="0.00" step="0.01"></td>
+                    <td><input type="number" class="expense-input" data-category="utilities" data-field="actual"
+                            placeholder="0.00" step="0.01"></td>
+                    <td class="difference-cell" data-category="utilities">$0.00</td>
+                </tr>
+                <tr>
+                    <td><strong>Food</strong></td>
+                    <td><input type="number" class="expense-input" data-category="food" data-field="budgeted"
+                            placeholder="0.00" step="0.01"></td>
+                    <td><input type="number" class="expense-input" data-category="food" data-field="actual"
+                            placeholder="0.00" step="0.01"></td>
+                    <td class="difference-cell" data-category="food">$0.00</td>
+                </tr>
+                <tr>
+                    <td><strong>Transportation</strong></td>
+                    <td><input type="number" class="expense-input" data-category="transportation" data-field="budgeted"
+                            placeholder="0.00" step="0.01"></td>
+                    <td><input type="number" class="expense-input" data-category="transportation" data-field="actual"
+                            placeholder="0.00" step="0.01"></td>
+                    <td class="difference-cell" data-category="transportation">$0.00</td>
+                </tr>
+                <tr>
+                    <td><strong>Healthcare</strong></td>
+                    <td><input type="number" class="expense-input" data-category="healthcare" data-field="budgeted"
+                            placeholder="0.00" step="0.01"></td>
+                    <td><input type="number" class="expense-input" data-category="healthcare" data-field="actual"
+                            placeholder="0.00" step="0.01"></td>
+                    <td class="difference-cell" data-category="healthcare">$0.00</td>
+                </tr>
+                <tr>
+                    <td><strong>Personal</strong></td>
+                    <td><input type="number" class="expense-input" data-category="personal" data-field="budgeted"
+                            placeholder="0.00" step="0.01"></td>
+                    <td><input type="number" class="expense-input" data-category="personal" data-field="actual"
+                            placeholder="0.00" step="0.01"></td>
+                    <td class="difference-cell" data-category="personal">$0.00</td>
+                </tr>
+                <tr>
+                    <td><strong>Other</strong></td>
+                    <td><input type="number" class="expense-input" data-category="other" data-field="budgeted"
+                            placeholder="0.00" step="0.01"></td>
+                    <td><input type="number" class="expense-input" data-category="other" data-field="actual"
+                            placeholder="0.00" step="0.01"></td>
+                    <td class="difference-cell" data-category="other">$0.00</td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+
+    <!-- Summary Section -->
+    <div class="summary-section">
+        <h3>Summary</h3>
+        <table class="data-table">
+            <tr>
+                <td><strong>Total Income</strong></td>
+                <td class="text-right" id="totalIncome">$0.00</td>
+            </tr>
+            <tr>
+                <td><strong>Total Budgeted Expenses</strong></td>
+                <td class="text-right" id="totalBudgeted">$0.00</td>
+            </tr>
+            <tr>
+                <td><strong>Total Actual Expenses</strong></td>
+                <td class="text-right" id="totalActual">$0.00</td>
+            </tr>
+            <tr style="background: var(--color-bg-tertiary);">
+                <td><strong>Savings (Income - Actual)</strong></td>
+                <td class="text-right" id="totalSavings" style="font-weight: bold; font-size: 1.1em;">$0.00</td>
+            </tr>
+        </table>
+    </div>
+</section>
+
+<script src="modules/budget-tracker.js"></script>
